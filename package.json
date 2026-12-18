@@ -1,0 +1,6 @@
+{
+  "name": "skinguard-backend",
+  "version": "1.0.0",
+  "type": "module",
+  "description": "SkinGuard Vercel Serverless API + GitHub JSON 持久化后端"
+}
