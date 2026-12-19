@@ -2738,5 +2738,77 @@
       "irritant": 0
     },
     "paula": "Good"
+  },
+  {
+    "name": "Hydrolyzed Algin",
+    "aliases": [],
+    "cosdna": {
+      "acne": 0,
+      "irritant": 0
+    },
+    "paula": "Average"
+  },
+  {
+    "name": "Pantethine",
+    "aliases": [],
+    "cosdna": {
+      "acne": 0,
+      "irritant": 0
+    },
+    "paula": "Average"
+  },
+  {
+    "name": "Sodium Rna",
+    "aliases": [],
+    "cosdna": {
+      "acne": 0,
+      "irritant": 0
+    },
+    "paula": "Average"
+  },
+  {
+    "name": "Oleth-3 Phosphate",
+    "aliases": [],
+    "cosdna": {
+      "acne": 2,
+      "irritant": 2
+    },
+    "paula": "Average"
+  },
+  {
+    "name": "Oleth-3",
+    "aliases": [],
+    "cosdna": {
+      "acne": 5,
+      "irritant": 2
+    },
+    "paula": "Average"
+  },
+  {
+    "name": "Oleth-5",
+    "aliases": [],
+    "cosdna": {
+      "acne": 3,
+      "irritant": 2
+    },
+    "paula": "Average"
+  },
+  {
+    "name": "Choleth-24",
+    "aliases": [],
+    "cosdna": {
+      "acne": 0,
+      "irritant": 0
+    },
+    "paula": "Average"
+  },
+  {
+    "name": "Jojoba Wax Peg-120 Esters",
+    "aliases": [],
+    "cosdna": {
+      "acne": 0,
+      "irritant": 0
+    },
+    "paula": "Average"
   }
 ]
