@@ -2072,5 +2072,14 @@
       "irritant": 2
     },
     "paula": "Bad"
+  },
+  {
+    "name": "Coco-Caprylate",
+    "aliases": [],
+    "cosdna": {
+      "acne": 0,
+      "irritant": 0
+    },
+    "paula": "Average"
   }
 ]
