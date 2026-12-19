@@ -2459,5 +2459,95 @@
       "irritant": 0
     },
     "paula": "Average"
+  },
+  {
+    "name": "Steareth-21",
+    "aliases": [],
+    "cosdna": {
+      "acne": 0,
+      "irritant": 0
+    },
+    "paula": "Average"
+  },
+  {
+    "name": "Cyclohexasiloxane",
+    "aliases": [],
+    "cosdna": {
+      "acne": 0,
+      "irritant": 0
+    },
+    "paula": "Average"
+  },
+  {
+    "name": "Steareth-2",
+    "aliases": [],
+    "cosdna": {
+      "acne": 2,
+      "irritant": 2
+    },
+    "paula": "Average"
+  },
+  {
+    "name": "C13-14 isoparaffin",
+    "aliases": [],
+    "cosdna": {
+      "acne": 0,
+      "irritant": 0
+    },
+    "paula": "Average"
+  },
+  {
+    "name": "Laureth-7",
+    "aliases": [],
+    "cosdna": {
+      "acne": 0,
+      "irritant": 0
+    },
+    "paula": "Average"
+  },
+  {
+    "name": "Hibiscus abelmoschus extract",
+    "aliases": [],
+    "cosdna": {
+      "acne": 0,
+      "irritant": 0
+    },
+    "paula": "Average"
+  },
+  {
+    "name": "Phyllanthus emblica fruit extract",
+    "aliases": [],
+    "cosdna": {
+      "acne": 0,
+      "irritant": 0
+    },
+    "paula": "Average"
+  },
+  {
+    "name": "Hydrolyzed rice protein",
+    "aliases": [],
+    "cosdna": {
+      "acne": 0,
+      "irritant": 0
+    },
+    "paula": "Average"
+  },
+  {
+    "name": "Sorbitan laurate",
+    "aliases": [],
+    "cosdna": {
+      "acne": 2,
+      "irritant": 2
+    },
+    "paula": "Average"
+  },
+  {
+    "name": "Dimethylmethoxy chromanol",
+    "aliases": [],
+    "cosdna": {
+      "acne": 0,
+      "irritant": 0
+    },
+    "paula": "Good"
   }
 ]
