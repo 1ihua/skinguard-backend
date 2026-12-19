@@ -2918,5 +2918,41 @@
       "irritant": 0
     },
     "paula": "Average"
+  },
+  {
+    "name": "Algae Extract",
+    "aliases": [],
+    "cosdna": {
+      "acne": 0,
+      "irritant": 0
+    },
+    "paula": "Good"
+  },
+  {
+    "name": "Cucumis Sativus (Cucumber) Fruit Extract",
+    "aliases": [],
+    "cosdna": {
+      "acne": 0,
+      "irritant": 0
+    },
+    "paula": "Good"
+  },
+  {
+    "name": "Gelidiella Acerosa Extract",
+    "aliases": [],
+    "cosdna": {
+      "acne": 0,
+      "irritant": 0
+    },
+    "paula": "Average"
+  },
+  {
+    "name": "Helianthus Annuus (Sunflower) Seed Extract",
+    "aliases": [],
+    "cosdna": {
+      "acne": 0,
+      "irritant": 0
+    },
+    "paula": "Average"
   }
 ]
