@@ -2585,5 +2585,68 @@
       "irritant": 0
     },
     "paula": "Good"
+  },
+  {
+    "name": "Sorbitan stearate",
+    "aliases": [],
+    "cosdna": {
+      "acne": 0,
+      "irritant": 1
+    },
+    "paula": "Average"
+  },
+  {
+    "name": "Ethylhexyl stearate",
+    "aliases": [],
+    "cosdna": {
+      "acne": 0,
+      "irritant": 0
+    },
+    "paula": "Average"
+  },
+  {
+    "name": "Tribehenin",
+    "aliases": [],
+    "cosdna": {
+      "acne": 0,
+      "irritant": 0
+    },
+    "paula": "Average"
+  },
+  {
+    "name": "Sucrose cocoate",
+    "aliases": [],
+    "cosdna": {
+      "acne": 0,
+      "irritant": 0
+    },
+    "paula": "Average"
+  },
+  {
+    "name": "Lindera strychnifolia root extract",
+    "aliases": [],
+    "cosdna": {
+      "acne": 0,
+      "irritant": 0
+    },
+    "paula": "Average"
+  },
+  {
+    "name": "Palmitoyl tetrapeptide-94",
+    "aliases": [],
+    "cosdna": {
+      "acne": 0,
+      "irritant": 0
+    },
+    "paula": "Average"
+  },
+  {
+    "name": "Palmitoyl tetrapeptide-95",
+    "aliases": [],
+    "cosdna": {
+      "acne": 0,
+      "irritant": 0
+    },
+    "paula": "Average"
   }
 ]
