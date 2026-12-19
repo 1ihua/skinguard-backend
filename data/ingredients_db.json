@@ -2441,5 +2441,23 @@
       "irritant": 0
     },
     "paula": "Good"
+  },
+  {
+    "name": "Morus alba leaf extract",
+    "aliases": [],
+    "cosdna": {
+      "acne": 0,
+      "irritant": 0
+    },
+    "paula": "Average"
+  },
+  {
+    "name": "Pentaerythrityl tetra-di-t-butyl hydroxyhydrocinnamate",
+    "aliases": [],
+    "cosdna": {
+      "acne": 0,
+      "irritant": 0
+    },
+    "paula": "Average"
   }
 ]
