@@ -2288,5 +2288,77 @@
       "irritant": 0
     },
     "paula": "Average"
+  },
+  {
+    "name": "SODIUM DEHYDROACETATE",
+    "aliases": [],
+    "cosdna": {
+      "acne": 0,
+      "irritant": 0
+    },
+    "paula": "Average"
+  },
+  {
+    "name": "SORBITAN ISOSTEARATE",
+    "aliases": [],
+    "cosdna": {
+      "acne": 2,
+      "irritant": 0
+    },
+    "paula": "Average"
+  },
+  {
+    "name": "GINKGO BILOBA LEAF EXTRACT",
+    "aliases": [],
+    "cosdna": {
+      "acne": 0,
+      "irritant": 0
+    },
+    "paula": "Average"
+  },
+  {
+    "name": "PORPHYRIDIUM CRUENTUM EXTRACT",
+    "aliases": [],
+    "cosdna": {
+      "acne": 0,
+      "irritant": 0
+    },
+    "paula": "Average"
+  },
+  {
+    "name": "MIMOSA TENUIFLORA BARK EXTRACT",
+    "aliases": [],
+    "cosdna": {
+      "acne": 0,
+      "irritant": 0
+    },
+    "paula": "Average"
+  },
+  {
+    "name": "ROSA DAMASCENA FLOWER EXTRACT",
+    "aliases": [],
+    "cosdna": {
+      "acne": 0,
+      "irritant": 0
+    },
+    "paula": "Average"
+  },
+  {
+    "name": "COLLAGEN AMINO ACIDS",
+    "aliases": [],
+    "cosdna": {
+      "acne": 0,
+      "irritant": 0
+    },
+    "paula": "Good"
+  },
+  {
+    "name": "LEUCONOSTOC/RADISH ROOT FERMENT FILTRATE",
+    "aliases": [],
+    "cosdna": {
+      "acne": 0,
+      "irritant": 0
+    },
+    "paula": "Average"
   }
 ]
