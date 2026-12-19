@@ -2360,5 +2360,86 @@
       "irritant": 0
     },
     "paula": "Average"
+  },
+  {
+    "name": "Cetyl PEG/PPG-10/1 dimethicone",
+    "aliases": [],
+    "cosdna": {
+      "acne": 0,
+      "irritant": 0
+    },
+    "paula": "Average"
+  },
+  {
+    "name": "Polyglyceryl-4 isostearate",
+    "aliases": [],
+    "cosdna": {
+      "acne": 0,
+      "irritant": 0
+    },
+    "paula": "Average"
+  },
+  {
+    "name": "Hexyl laurate",
+    "aliases": [],
+    "cosdna": {
+      "acne": 0,
+      "irritant": 0
+    },
+    "paula": "Average"
+  },
+  {
+    "name": "Magnesium sulfate",
+    "aliases": [],
+    "cosdna": {
+      "acne": 0,
+      "irritant": 0
+    },
+    "paula": "Average"
+  },
+  {
+    "name": "Paraffin",
+    "aliases": [],
+    "cosdna": {
+      "acne": 0,
+      "irritant": 0
+    },
+    "paula": "Average"
+  },
+  {
+    "name": "Ethylparaben",
+    "aliases": [],
+    "cosdna": {
+      "acne": 0,
+      "irritant": 0
+    },
+    "paula": "Average"
+  },
+  {
+    "name": "Panax ginseng root extract",
+    "aliases": [],
+    "cosdna": {
+      "acne": 0,
+      "irritant": 0
+    },
+    "paula": "Good"
+  },
+  {
+    "name": "Biosaccharide Gum-4",
+    "aliases": [],
+    "cosdna": {
+      "acne": 0,
+      "irritant": 0
+    },
+    "paula": "Average"
+  },
+  {
+    "name": "Biosaccharide Gum-1",
+    "aliases": [],
+    "cosdna": {
+      "acne": 0,
+      "irritant": 0
+    },
+    "paula": "Good"
   }
 ]
