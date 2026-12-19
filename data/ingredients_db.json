@@ -2954,5 +2954,77 @@
       "irritant": 0
     },
     "paula": "Average"
+  },
+  {
+    "name": "Sodium Lactate",
+    "aliases": [],
+    "cosdna": {
+      "acne": 0,
+      "irritant": 0
+    },
+    "paula": "Good"
+  },
+  {
+    "name": "Propylene Glycol Dicaprate",
+    "aliases": [],
+    "cosdna": {
+      "acne": 0,
+      "irritant": 0
+    },
+    "paula": "Average"
+  },
+  {
+    "name": "Sucrose",
+    "aliases": [],
+    "cosdna": {
+      "acne": 0,
+      "irritant": 0
+    },
+    "paula": "Good"
+  },
+  {
+    "name": "Aminopropyl Ascorbyl Phosphate",
+    "aliases": [],
+    "cosdna": {
+      "acne": 0,
+      "irritant": 0
+    },
+    "paula": "Good"
+  },
+  {
+    "name": "Propylene Carbonate",
+    "aliases": [],
+    "cosdna": {
+      "acne": 0,
+      "irritant": 0
+    },
+    "paula": "Average"
+  },
+  {
+    "name": "Polyethylene",
+    "aliases": [],
+    "cosdna": {
+      "acne": 0,
+      "irritant": 0
+    },
+    "paula": "Average"
+  },
+  {
+    "name": "Polysilicone-11",
+    "aliases": [],
+    "cosdna": {
+      "acne": 0,
+      "irritant": 0
+    },
+    "paula": "Average"
+  },
+  {
+    "name": "Peg-32",
+    "aliases": [],
+    "cosdna": {
+      "acne": 0,
+      "irritant": 0
+    },
+    "paula": "Average"
   }
 ]
