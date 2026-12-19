@@ -2,29 +2,33 @@ import fs from 'fs';
 import path from 'path';
 
 const MAX_FETCH_PER_REQUEST = 10;
-const FETCH_DELAY_MS = 350;
+const FETCH_DELAY_MS = 250;
 
 function normalizeKey(name) {
   return String(name || '')
     .toLowerCase()
     .replace(/[()（）[\]{}]/g, ' ')
     .replace(/[.,*†‡]/g, ' ')
-    .replace(/[-–—]/g, ' ')
+    .replace(/[-–—/]/g, ' ')
     .replace(/\s+/g, ' ')
     .trim();
+}
+
+function toInciSlug(name) {
+  return String(name || '')
+    .toLowerCase()
+    .replace(/[()（）[\]{}]/g, ' ')
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-+|-+$/g, '');
 }
 
 function sleep(ms) {
   return new Promise((resolve) => setTimeout(resolve, ms));
 }
 
-/**
- * 读取成分库：若配置了 GITHUB_REPO + GITHUB_TOKEN，优先从 GitHub 读取最新文件；
- * 否则回退读取本地打包的 data/ingredients_db.json。
- */
 async function loadDatabase() {
   const token = process.env.GITHUB_TOKEN;
-  const repo = process.env.GITHUB_REPO; // 格式：username/repo-name
+  const repo = process.env.GITHUB_REPO;
   const branch = process.env.GITHUB_BRANCH || 'main';
   const filePath = process.env.GITHUB_DB_PATH || 'data/ingredients_db.json';
 
@@ -55,9 +59,6 @@ async function loadDatabase() {
   return { db: JSON.parse(raw), sha: null, fromGitHub: false };
 }
 
-/**
- * 将新增成分自动提交回 GitHub 仓库的 data/ingredients_db.json
- */
 async function commitDatabaseToGitHub(db, sha, addedNames) {
   const token = process.env.GITHUB_TOKEN;
   const repo = process.env.GITHUB_REPO;
@@ -91,10 +92,13 @@ async function commitDatabaseToGitHub(db, sha, addedNames) {
 }
 
 /**
- * 抓取 CosDNA 搜索页
+ * 抓取 INCIDecoder 成分页，提取评级（Superstar/Goodie/Icky）以及致痘/刺激度
  */
-async function fetchFromCosDNA(ingredientName) {
-  const url = `https://www.cosdna.com/eng/stuff.php?q=${encodeURIComponent(ingredientName)}`;
+async function fetchFromINCIDecoder(ingredientName) {
+  const slug = toInciSlug(ingredientName);
+  if (!slug) return null;
+
+  const url = `https://incidecoder.com/ingredients/${slug}`;
   try {
     const res = await fetch(url, {
       headers: {
@@ -103,46 +107,55 @@ async function fetchFromCosDNA(ingredientName) {
         'Accept-Language': 'en-US,en;q=0.9'
       }
     });
+
     if (!res.ok) return null;
     const html = await res.text();
 
-    const rowMatch = html.match(/<tr[^>]*class="[^"]*(?:tr-i|chem-row)[^"]*"[^>]*>([\s\S]*?)<\/tr>/i);
-    if (!rowMatch) return null;
+    // 确认是有效成分页
+    if (!html.includes('What-it-does') && !html.includes('All Functions') && !html.includes('Details')) {
+      return null;
+    }
 
-    const cells = [...rowMatch[1].matchAll(/<td[^>]*>([\s\S]*?)<\/td>/gi)].map((m) =>
-      m[1].replace(/<[^>]+>/g, ' ').replace(/&nbsp;/g, ' ').replace(/\s+/g, ' ').trim()
-    );
-    if (cells.length < 4) return null;
+    // 1. 提取 INCIDecoder 评级标签 -> 映射为插件可识别的 paula 评级
+    let paula = 'Average';
+    if (/>\s*superstar\s*</i.test(html)) {
+      paula = 'Best';
+    } else if (/>\s*goodie\s*</i.test(html)) {
+      paula = 'Good';
+    } else if (/>\s*icky\s*</i.test(html)) {
+      paula = 'Poor';
+    }
 
-    const parseScore = (str) => {
-      const m = String(str || '').match(/\d/);
-      return m ? Math.min(5, Math.max(0, parseInt(m[0], 10))) : 0;
+    // 2. 提取 Irritancy（刺激度）和 Comedogenicity（致痘度）分数 (0-5)
+    const parseMaxScore = (label) => {
+      const regex = new RegExp(`${label}[\\s\\S]{0,80}?(\\d)(?:\\s*-\\s*(\\d))?`, 'i');
+      const m = html.match(regex);
+      if (!m) return 0;
+      const score = m[2] ? parseInt(m[2], 10) : parseInt(m[1], 10);
+      return Math.min(5, Math.max(0, score));
     };
+
+    const irritant = parseMaxScore('Irritancy:');
+    const acne = parseMaxScore('Comedogenicity:');
 
     return {
       name: ingredientName,
       aliases: [],
-      cosdna: {
-        acne: parseScore(cells[2]),
-        irritant: parseScore(cells[3])
-      },
-      paula: null
+      cosdna: { acne, irritant },
+      paula
     };
   } catch (err) {
-    console.warn(`[SkinGuard] CosDNA 抓取失败 (${ingredientName}):`, err.message);
+    console.warn(`[SkinGuard] INCIDecoder 抓取失败 (${ingredientName}):`, err.message);
     return null;
   }
 }
 
 export default async function handler(req, res) {
-  // CORS 允许 Chrome 插件跨域调用
   res.setHeader('Access-Control-Allow-Origin', '*');
   res.setHeader('Access-Control-Allow-Methods', 'GET, POST, OPTIONS');
   res.setHeader('Access-Control-Allow-Headers', 'Content-Type');
 
-  if (req.method === 'OPTIONS') {
-    return res.status(200).end();
-  }
+  if (req.method === 'OPTIONS') return res.status(200).end();
 
   if (req.method === 'GET') {
     const { db, fromGitHub } = await loadDatabase();
@@ -180,13 +193,11 @@ export default async function handler(req, res) {
     const key = normalizeKey(rawName);
     if (!key) continue;
 
-    // 1. 先查云端库
     if (index.has(key)) {
       found.push(index.get(key));
       continue;
     }
 
-    // 2. 云端库没有则实时抓取 CosDNA（单次请求上限 10 个）
     if (fetchedCount >= MAX_FETCH_PER_REQUEST) {
       notFound.push(rawName);
       continue;
@@ -195,7 +206,7 @@ export default async function handler(req, res) {
     if (fetchedCount > 0) await sleep(FETCH_DELAY_MS);
     fetchedCount++;
 
-    const scraped = await fetchFromCosDNA(rawName);
+    const scraped = await fetchFromINCIDecoder(rawName);
     if (scraped) {
       found.push(scraped);
       db.push(scraped);
@@ -206,7 +217,6 @@ export default async function handler(req, res) {
     }
   }
 
-  // 3. 若有新抓到的成分且配置了 GitHub Token，自动写回 GitHub 仓库
   let persistedToGitHub = false;
   if (newlyAdded.length > 0 && fromGitHub) {
     persistedToGitHub = await commitDatabaseToGitHub(db, sha, newlyAdded);
